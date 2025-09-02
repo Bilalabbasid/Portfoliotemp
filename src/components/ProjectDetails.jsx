@@ -21,21 +21,13 @@ const ProjectDetails = () => {
   return (
     <section className="py-20 bg-gradient-to-br from-gray-900 to-slate-900 text-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto bg-white/5 rounded-2xl border border-white/10 overflow-hidden shadow-lg">
-          <div className="p-8">
-          {project.image && (
-            <div className="w-full h-64 rounded-xl overflow-hidden mb-6 relative">
-              <img src={project.image} alt={project.title} className="w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
-            </div>
-          )}
-            <h1 className="text-3xl font-bold mb-4">{project.title}</h1>
-            <p className="text-cyan-300 mb-4">{project.client} — {project.description}</p>
-          </div>
+        <div className="max-w-4xl mx-auto bg-white/5 rounded-2xl border border-white/10 overflow-hidden shadow-lg text-left p-8">
+          <h1 className="text-3xl font-bold mb-4">{project.title}</h1>
+          <p className="text-cyan-300 mb-4">{project.client} — {project.description}</p>
 
-          <div className="mb-6">
+          <div className="mb-6 mt-6">
             <h3 className="font-semibold text-lg">Features</h3>
-            <ul className="list-disc ml-6 mt-2 text-gray-200">
+            <ul className="list-disc list-inside mt-2 text-gray-200">
               {project.features.map((f, i) => (
                 <li key={i}>{f}</li>
               ))}

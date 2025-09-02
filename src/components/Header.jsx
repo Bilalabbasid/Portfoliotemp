@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Brain } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { useDemoAnim } from '../contexts/AnimationDemoContext.jsx';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,15 +26,19 @@ const Header = () => {
     { href: '#contact', label: 'Contact' },
   ];
 
-  const scrollToSection = (href) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      setIsMenuOpen(false);
+  const handleNavigation = (href) => {
+    if (location.pathname === '/') {
+      // On homepage, scroll to section
+      const element = document.querySelector(href);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      // On other pages, navigate to homepage with hash
+      navigate(`/${href}`);
     }
+    setIsMenuOpen(false);
   };
-
-  const { demoEnabled, setDemoEnabled } = useDemoAnim();
 
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${
@@ -51,23 +56,11 @@ const Header = () => {
           </div>
 
           <div className="hidden md:flex items-center gap-4">
-            <div className="flex items-center gap-3 mr-6">
-              <label htmlFor="demo-toggle" className={`text-sm ${isScrolled ? 'text-slate-700' : 'text-white'}`}>Demo Anim</label>
-              <button
-                id="demo-toggle"
-                onClick={() => setDemoEnabled(!demoEnabled)}
-                className={`relative inline-flex items-center h-6 rounded-full w-12 p-0.5 transition-colors ${demoEnabled ? 'bg-[color:var(--ai-cyan)]' : 'bg-white/20'}`}
-                aria-pressed={demoEnabled}
-              >
-                <span className={`inline-block w-5 h-5 bg-white rounded-full transform transition-transform ${demoEnabled ? 'translate-x-6' : 'translate-x-0'}`} />
-              </button>
-            </div>
-
             <div className="ml-10 flex items-baseline space-x-8">
               {navItems.map((item) => (
                 <button
                   key={item.href}
-                  onClick={() => scrollToSection(item.href)}
+                  onClick={() => handleNavigation(item.href)}
                   className={`px-3 py-2 text-sm font-medium transition-colors duration-300 hover:text-cyan-500 ${
                     isScrolled ? 'text-slate-700' : 'text-white hover:text-cyan-300'
                   }`}
@@ -96,7 +89,7 @@ const Header = () => {
               {navItems.map((item) => (
                 <button
                   key={item.href}
-                  onClick={() => scrollToSection(item.href)}
+                  onClick={() => handleNavigation(item.href)}
                   className="block w-full text-left px-3 py-2 text-base font-medium text-slate-700 hover:text-cyan-600 hover:bg-cyan-50 rounded-md transition-colors duration-200"
                 >
                   {item.label}

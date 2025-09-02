@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
 import About from './components/About.jsx';
@@ -13,6 +13,24 @@ import ProjectDetails from './components/ProjectDetails.jsx';
 import Achievements from './components/Achievements.jsx';
 import AchievementDetails from './components/AchievementDetails.jsx';
 
+function ScrollToHash() {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash) {
+      const element = document.querySelector(location.hash);
+      if (element) {
+        // Small delay to ensure the page has rendered
+        setTimeout(() => {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+      }
+    }
+  }, [location]);
+
+  return null;
+}
+
 function App() {
   return (
     <div className="min-h-screen bg-white">
@@ -21,6 +39,7 @@ function App() {
         <meta name="description" content="Shammas Javed - Senior AI Engineer specializing in autonomous agents, LLM integration, and enterprise AI automation solutions." />
       </Helmet>
       <BrowserRouter>
+        <ScrollToHash />
         <Header />
         <main>
           <Routes>
